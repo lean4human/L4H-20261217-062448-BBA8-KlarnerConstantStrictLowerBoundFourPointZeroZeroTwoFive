@@ -1,0 +1,83 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\lambda",
+      "id": "limit",
+      "lean_fragment": "atTop (𝓝 L)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lambda > 4.0025",
+      "id": "strict",
+      "lean_fragment": "40025 / 10000 < L",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c208361a97e72b587ed402a19368653fe83fb82b",
+  "reading": {
+    "en": {
+      "contribution": "The statement connects the numerical comparison to a count of actual square shapes.",
+      "credit": "Barequet, Rote and Shalah obtained a certified lower bound of 4.00253176 in the cited conference paper. TOPP records the weaker strict bound.",
+      "motivation": "A strict lower bound above four distinguishes this growth rate from four even after rounding errors.",
+      "statement": "Prove that $t(n)^{1/n}$ has a limit $\\lambda$ satisfying $4.0025<\\lambda$.",
+      "title": "The strict lower bound for Klarner’s constant"
+    },
+    "zh": {
+      "contribution": "题面把数值比较落实到实际方格图形的计数。",
+      "credit": "Barequet、Rote 和 Shalah 在所引会议论文中给出经误差修正的下界 4.00253176。TOPP 记录了稍弱的严格下界。",
+      "motivation": "计入舍入误差后，严格下界仍能说明增长率超过四。",
+      "statement": "证明 $t(n)^{1/n}$ 有极限 $\\lambda$，且 $4.0025<\\lambda$。",
+      "title": "Klarner 常数的严格下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-062448-BBA8-KlarnerConstantStrictLowerBoundFourPointZeroZeroTwoFive",
+  "review_scope": {
+    "boundary_cases": "One square contributes one class. The value at index zero has no effect on convergence.",
+    "correspondence": {
+      "conclusion": "Prove that $t(n)^{1/n}$ has a limit $\\lambda$ satisfying $4.0025<\\lambda$.",
+      "correspondence": "The limit is specified by convergence, so the lower bound must hold for the growth rate of these fixed counts. The comparison uses an exact real quotient.",
+      "definitions": "Index n minus one counts extensions of a single square. Each extension adds an unoccupied edge neighbor and subtracts the coordinate minima. A rooted spanning tree generates any finite connected shape in parent-first order. The normalization identifies exactly translates.",
+      "hypotheses": "Let $t(n)$ count edge-connected sets of $n\\ge1$ unit grid squares up to translation. Allow holes. Rotations and reflections give separate classes unless a translation identifies the shapes.",
+      "reviewer": "site-review-WYaQk71C1Ov2lCV52Zg0foXhVy2tKDSkcheJ3-d2jrc",
+      "scope": "The transfer matrix computation and its error bound are proof obligations. The proposition assumes neither the minimizing row nor the matrix estimate.",
+      "source_statement": "Prove that $t(n)^{1/n}$ has a limit $\\lambda$ satisfying $4.0025<\\lambda$."
+    },
+    "dependencies": "Finite sets of integer pairs, real powers and convergence of sequences.",
+    "domains": "Positive integer orders and the real limit of the fixed counts raised to reciprocal order.",
+    "nonvacuity": "There is at least one straight strip in each positive order.",
+    "preparer": "site-publication-c208361a97e72b587ed402a19368653fe83fb82b",
+    "reviewer": "site-review-WYaQk71C1Ov2lCV52Zg0foXhVy2tKDSkcheJ3-d2jrc",
+    "source_sha256": "b9f409f8681a2a4780d38e82f7ffc9d7f5337118ab1f31f58a1e5bbf6ace3cc3",
+    "target_digest": "0c4490a033ee475f71c970b454bf9a5d987ea2bd0b4b2fdc41ea256b273f28a8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gill Barequet",
+      "Günter Rote",
+      "Mira Shalah"
+    ],
+    "locator": "Problem 37, Partial and Related Results, strict lower bound",
+    "path": "README.md",
+    "prior_credit": "Barequet, Rote and Shalah obtained a certified lower bound of 4.00253176 in the cited conference paper. TOPP records the weaker strict bound.",
+    "revision": "c208361a97e72b587ed402a19368653fe83fb82b",
+    "sha256": "b9f409f8681a2a4780d38e82f7ffc9d7f5337118ab1f31f58a1e5bbf6ace3cc3"
+  },
+  "source_digest": "b9f409f8681a2a4780d38e82f7ffc9d7f5337118ab1f31f58a1e5bbf6ace3cc3",
+  "sources": {
+    "README.md": {
+      "sha256": "b9f409f8681a2a4780d38e82f7ffc9d7f5337118ab1f31f58a1e5bbf6ace3cc3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics\nimport Mathlib.Data.Finset.Union\nimport Mathlib.Data.Finset.Card\nimport Mathlib.Data.Finset.Max\n\nabbrev Cell37 := ℤ × ℤ\nabbrev Shape37 := Finset Cell37\n\ndef near37 (p : Cell37) : Shape37 :=\n  {(p.1+1,p.2), (p.1-1,p.2), (p.1,p.2+1), (p.1,p.2-1)}\n\ndef step37 (S : Shape37) : Finset Shape37 :=\n  ((S.biUnion near37).filter (fun y => y ∉ S)).image (fun y => insert y S)\n\ndef move37 (d p : Cell37) : Cell37 := (p.1 + d.1, p.2 + d.2)\n\ndef translate37 (d : Cell37) (s : Shape37) := s.image (move37 d)\n\ndef low37 (f : Cell37 → ℤ) (s : Shape37) : ℤ :=\n  if h : s.Nonempty then (s.image f).min' (h.image f) else 0\n\ndef offset37 (s : Shape37) : Cell37 := (-low37 Prod.fst s, -low37 Prod.snd s)\n\ndef norm37 (s : Shape37) := translate37 (offset37 s) s\n\ndef fixed37 : ℕ → Finset Shape37\n  | 0 => {{(0,0)}}\n  | k+1 => (fixed37 k).biUnion (fun s => (step37 s).image norm37)\n\nnoncomputable def fixedN37 (n : ℕ) : ℝ := ((fixed37 (n-1)).card : ℝ)\n\nopen Filter Topology\n\ndef wishpool_target_prop : Prop :=\n  ∃ L : ℝ, Tendsto (fun n : ℕ => fixedN37 n ^ (n : ℝ)⁻¹) atTop (𝓝 L) ∧\n    40025 / 10000 < L",
+    "state": "preparing",
+    "target_digest": "0c4490a033ee475f71c970b454bf9a5d987ea2bd0b4b2fdc41ea256b273f28a8"
+  },
+  "target_id": "proposition"
+}
