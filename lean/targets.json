@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-062448-BBA8-KlarnerConstantStrictLowerBoundFourPointZeroZeroTwoFive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "0c4490a033ee475f71c970b454bf9a5d987ea2bd0b4b2fdc41ea256b273f28a8",
+      "source": {
+        "revision": "c208361a97e72b587ed402a19368653fe83fb82b",
+        "path": "README.md",
+        "sha256": "b9f409f8681a2a4780d38e82f7ffc9d7f5337118ab1f31f58a1e5bbf6ace3cc3",
+        "authors": [
+          "Gill Barequet",
+          "Günter Rote",
+          "Mira Shalah"
+        ],
+        "locator": "Problem 37, Partial and Related Results, strict lower bound",
+        "prior_credit": "Barequet, Rote and Shalah obtained a certified lower bound of 4.00253176 in the cited conference paper. TOPP records the weaker strict bound."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove that $t(n)^{1/n}$ has a limit $\\lambda$ satisfying $4.0025<\\lambda$.",
+          "title": "The strict lower bound for Klarner’s constant",
+          "value": "The statement connects the numerical comparison to a count of actual square shapes."
+        },
+        "zh": {
+          "statement": "证明 $t(n)^{1/n}$ 有极限 $\\lambda$，且 $4.0025<\\lambda$。",
+          "title": "Klarner 常数的严格下界",
+          "value": "题面把数值比较落实到实际方格图形的计数。"
+        }
+      }
+    }
+  }
 }
