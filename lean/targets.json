@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "0c4490a033ee475f71c970b454bf9a5d987ea2bd0b4b2fdc41ea256b273f28a8",
-      "source": {
-        "revision": "c208361a97e72b587ed402a19368653fe83fb82b",
-        "path": "README.md",
-        "sha256": "b9f409f8681a2a4780d38e82f7ffc9d7f5337118ab1f31f58a1e5bbf6ace3cc3",
-        "authors": [
-          "Gill Barequet",
-          "Günter Rote",
-          "Mira Shalah"
-        ],
-        "locator": "Problem 37, Partial and Related Results, strict lower bound",
-        "prior_credit": "Barequet, Rote and Shalah obtained a certified lower bound of 4.00253176 in the cited conference paper. TOPP records the weaker strict bound."
-      },
       "reading": {
         "en": {
           "statement": "Prove that $t(n)^{1/n}$ has a limit $\\lambda$ satisfying $4.0025<\\lambda$.",
@@ -37,7 +23,45 @@
           "title": "Klarner 常数的严格下界",
           "value": "题面把数值比较落实到实际方格图形的计数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "One square contributes one class. The value at index zero has no effect on convergence.",
+        "correspondence": {
+          "conclusion": "Prove that $t(n)^{1/n}$ has a limit $\\lambda$ satisfying $4.0025<\\lambda$.",
+          "correspondence": "The limit is specified by convergence, so the lower bound must hold for the growth rate of these fixed counts. The comparison uses an exact real quotient.",
+          "definitions": "Index n minus one counts extensions of a single square. Each extension adds an unoccupied edge neighbor and subtracts the coordinate minima. A rooted spanning tree generates any finite connected shape in parent-first order. The normalization identifies exactly translates.",
+          "hypotheses": "Let $t(n)$ count edge-connected sets of $n\\ge1$ unit grid squares up to translation. Allow holes. Rotations and reflections give separate classes unless a translation identifies the shapes.",
+          "reviewer": "site-review-WYaQk71C1Ov2lCV52Zg0foXhVy2tKDSkcheJ3-d2jrc",
+          "scope": "The transfer matrix computation and its error bound are proof obligations. The proposition assumes neither the minimizing row nor the matrix estimate.",
+          "source_statement": "Prove that $t(n)^{1/n}$ has a limit $\\lambda$ satisfying $4.0025<\\lambda$."
+        },
+        "dependencies": "Finite sets of integer pairs, real powers and convergence of sequences.",
+        "domains": "Positive integer orders and the real limit of the fixed counts raised to reciprocal order.",
+        "evidence": {
+          "audit_sha256": "9f3db47062e099150b3edd5172a4ec189e817babc97c5783502d7ac6ba635af9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e90ad8ba50ef9feeed66216b314b9fa6a8570b59a6b6001a72625877dec24496"
+        },
+        "nonvacuity": "There is at least one straight strip in each positive order.",
+        "preparer": "site-publication-c208361a97e72b587ed402a19368653fe83fb82b",
+        "reviewer": "site-review-WYaQk71C1Ov2lCV52Zg0foXhVy2tKDSkcheJ3-d2jrc",
+        "source_sha256": "b9f409f8681a2a4780d38e82f7ffc9d7f5337118ab1f31f58a1e5bbf6ace3cc3",
+        "target_digest": "0c4490a033ee475f71c970b454bf9a5d987ea2bd0b4b2fdc41ea256b273f28a8"
+      },
+      "source": {
+        "authors": [
+          "Gill Barequet",
+          "Günter Rote",
+          "Mira Shalah"
+        ],
+        "locator": "Problem 37, Partial and Related Results, strict lower bound",
+        "path": "README.md",
+        "prior_credit": "Barequet, Rote and Shalah obtained a certified lower bound of 4.00253176 in the cited conference paper. TOPP records the weaker strict bound.",
+        "revision": "c208361a97e72b587ed402a19368653fe83fb82b",
+        "sha256": "b9f409f8681a2a4780d38e82f7ffc9d7f5337118ab1f31f58a1e5bbf6ace3cc3"
+      },
+      "state": "ready",
+      "target_digest": "0c4490a033ee475f71c970b454bf9a5d987ea2bd0b4b2fdc41ea256b273f28a8"
     }
   }
 }
