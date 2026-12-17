@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Removing the order zero convention changes no tail. The first positive count is one.",
+      "clause": "limit",
+      "conclusion": "The real limit in the numerical comparison must be the limit of that sequence.",
+      "definitions": "The actual number of normalized square shapes enters the real root sequence.",
+      "dependencies": "The finite shapes grow across edges. Supermultiplicativity is available from Bui Lemma one.",
+      "hypotheses": "Use distinct integer cells sharing full sides. No convexity or absence of holes is imposed on the unrestricted count.",
+      "nonvacuity": "At every positive order the horizontal bar gives a connected example, so all three class counts are positive.",
+      "quantifiers": "There exists a single real number constrained both by convergence over natural orders and by the stated comparison.",
+      "scope_and_credit": "The Barequet, Rote and Shalah conference paper gives the stronger certified lower estimate and merits the written proof role.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at 4.0025 would fail the target. The certified estimate exceeds it by 0.00003176.",
+      "clause": "strict",
+      "conclusion": "The limit must exceed the recorded threshold strictly.",
+      "definitions": "Dividing 40025 by 10000 encodes the exact decimal threshold.",
+      "dependencies": "The minimum ratio and certified rounding analysis are essential to the numerical inference.",
+      "hypotheses": "Use distinct integer cells sharing full sides. No convexity or absence of holes is imposed on the unrestricted count.",
+      "nonvacuity": "At every positive order the horizontal bar gives a connected example, so all three class counts are positive.",
+      "quantifiers": "There exists a single real number constrained both by convergence over natural orders and by the stated comparison.",
+      "scope_and_credit": "The Barequet, Rote and Shalah conference paper gives the stronger certified lower estimate and merits the written proof role.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e90ad8ba50ef9feeed66216b314b9fa6a8570b59a6b6001a72625877dec24496",
+  "repository": "lean4human/L4H-20261217-062448-BBA8-KlarnerConstantStrictLowerBoundFourPointZeroZeroTwoFive",
+  "reviewer_operation": "site-review-WYaQk71C1Ov2lCV52Zg0foXhVy2tKDSkcheJ3-d2jrc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The same quantified real occurs in the root convergence clause and the strict lower bound. The decimal is an exact real quotient. Counts retain both orientations when they are unrelated by translation.",
+  "source_digest": "b9f409f8681a2a4780d38e82f7ffc9d7f5337118ab1f31f58a1e5bbf6ace3cc3",
+  "target_id": "proposition"
+}
